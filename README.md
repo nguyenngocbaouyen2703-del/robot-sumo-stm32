@@ -1,27 +1,29 @@
-# Autonomous Sumo Robot (STM32 · C++ · CAD)
+# Autonomous Sumo Robot (STM32F103C8 · Keil MDK-ARM · Autodesk Inventor)
 
-Autonomous combat sumo robot project featuring **STM32** embedded firmware written in **C++** and custom **CAD** mechanical design.
+Autonomous combat sumo robot project powered by an **STM32F103C8** microcontroller (ARM Cortex-M3) configured with **Keil uVision MDK-ARM / STM32Cube HAL**, paired with custom mechanical parts designed in **Autodesk Inventor**.
 
-> **Status:** Structure ready — source code, CAD files, schematics, and match media will be uploaded here.
+> **Status:** Keil uVision project (`SUMO.uvprojx`) and 4 Autodesk Inventor CAD parts (`.ipt`) uploaded. Core firmware source files (`Core/Src/main.c`, headers, `.ioc`), wiring schematics, and match media coming next.
 
 ## Demo
 
-<!-- TODO: Replace with a short GIF/video thumbnail of a real match or test run -->
-- *Coming soon: arena test video / match GIF (`media/`)*
+<!-- TODO: Replace with a short GIF/video thumbnail of a real match or CAD assembly render -->
+- *Coming soon: CAD assembly screenshot & arena test video (`media/`)*
 
 ## System Architecture
 
 ```text
 [Opponent Sensors] ──┐
-                     ├──▶ [STM32 MCU (C++ Firmware / FSM)] ──▶ [Motor Driver] ──▶ [DC Motors]
+                     ├──▶ [STM32F103C8 (HAL: ADC/DMA, TIM, I2C, GPIO)] ──▶ [Motor Driver] ──▶ [DC Motors]
 [Line/Edge Sensors] ─┘
 ```
 
-### Planned / Current Tech Stack
-- **Microcontroller:** STM32 *(TODO: add exact model, e.g., STM32F103C8T6 / STM32F4)*
-- **Language / Toolchain:** C++ *(TODO: add STM32CubeIDE / PlatformIO / HAL)*
-- **Mechanical Design:** Custom CAD chassis & wedge *(TODO: add SolidWorks / Fusion 360 / FreeCAD)*
-- **Sensors & Actuators:** *(TODO: list opponent sensors, edge sensors, motor driver, battery)*
+### Verified Hardware & Toolchain
+- **Microcontroller:** **STM32F103C8** (ARM Cortex-M3, 64 KB Flash / 20 KB RAM, 8 MHz clock)
+- **IDE / Toolchain:** **Keil uVision MDK-ARM** (`ARM-ADS`, `Keil.STM32F1xx_DFP.2.4.1`)
+- **Firmware Framework:** **STM32Cube HAL** (`USE_HAL_DRIVER`, `STM32F103xB`) — source entry: `Core/Src/main.c` *(awaiting source upload)*
+- **Configured HAL Peripherals:** `ADC` + `DMA`, `TIM` (PWM / timing), `I2C`, `GPIO` / `EXTI`
+- **Mechanical CAD:** **Autodesk Inventor** (`.ipt` part files in `hardware/cad/`)
+- **Sensors & Actuators:** *(TODO: list exact opponent/line sensors, motor driver, motors, and battery)*
 
 ## Control Logic (FSM Overview)
 
@@ -34,23 +36,32 @@ Autonomous combat sumo robot project featuring **STM32** embedded firmware writt
 
 ```text
 robot-sumo-stm32/
-├── firmware/          # STM32 C++ source code, headers & build config
+├── firmware/
+│   ├── MDK-ARM/
+│   │   └── SUMO.uvprojx      # Keil uVision project configuration (STM32F103C8)
+│   └── Core/                 # (Next: main.c, stm32f1xx_it.c, headers)
 ├── hardware/
-│   ├── cad/           # Mechanical CAD sources & exported STEP/STL files
-│   └── bom.md         # Bill of Materials (motors, driver, sensors, power)
-├── schematics/        # Wiring diagram & PCB schematics
-├── docs/              # Design notes, FSM diagram, tuning logs
-├── media/             # Build photos, CAD renders & match demo GIFs
+│   ├── cad/
+│   │   ├── Part9_v4.ipt      # Autodesk Inventor part file
+│   │   ├── Part10.ipt        # Autodesk Inventor part file
+│   │   ├── Part11.ipt        # Autodesk Inventor part file
+│   │   └── Part12.ipt        # Autodesk Inventor part file
+│   └── bom.md                # Bill of Materials
+├── schematics/               # Wiring diagram & PCB schematics
+├── docs/                     # Design notes, FSM diagram, tuning logs
+├── media/                    # Build photos, CAD renders & match demo GIFs
 └── README.md
 ```
 
 ## Key Learnings & Engineering Challenges
 
-- *TODO: Add 2–3 concrete lessons (e.g., sensor noise filtering, PWM motor control tuning, center-of-gravity & wedge geometry iterations).*
+- *TODO: Add 2–3 concrete lessons (e.g., sensor noise filtering with ADC/DMA, PWM motor control tuning, center-of-gravity & mechanical iterations).*
 
 ## Build & Flash Instructions
 
-*TODO: Add build & flash steps once firmware source is uploaded.*
+1. Open `firmware/MDK-ARM/SUMO.uvprojx` in **Keil uVision 5** (with `Keil.STM32F1xx_DFP.2.4.1` pack installed).
+2. Ensure `Core/` and `Drivers/` from STM32CubeMX generation are placed next to `MDK-ARM/`.
+3. Build (`F7`) and flash to **STM32F103C8** via ST-Link (`F8`).
 
 ## Author
 
